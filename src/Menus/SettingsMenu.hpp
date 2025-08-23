@@ -17,7 +17,6 @@ class SettingsMenu
         enum SettingOption 
         {
             RESOLUTION,
-            FULLSCREEN,
             BORDERLESS,
             APPLY,
             BACK,
@@ -30,17 +29,16 @@ class SettingsMenu
         /**
          * @brief Handles input events for the settings menu and updates output parameters accordingly.
          *
-         * Processes the given SDL_Event to manage menu state and update settings such as window size,
-         * fullscreen, and borderless mode. Modifies the referenced parameters based on user interactions.
+         * Processes the given SDL_Event to manage menu state and update settings such as window size
+         * and borderless mode. Modifies the referenced parameters based on user interactions.
          *
          * @param event Reference to the SDL_Event to be handled.
          * @param openMenu Reference to a boolean indicating whether the menu should remain open.
          * @param outWidth Reference to an integer to receive the updated window width.
          * @param outHeight Reference to an integer to receive the updated window height.
-         * @param outFullscreen Reference to a boolean to receive the updated fullscreen state.
          * @param outBorderless Reference to a boolean to receive the updated borderless window state.
          */
-        void HandleEvents(SDL_Event& event, bool& openMenu, int& outWidth, int& outHeight, bool& outFullscreen, bool& outBorderless);
+        void HandleEvents(SDL_Event& event, bool& openMenu, int& outWidth, int& outHeight, bool& outBorderless);
        
         /**
          * @brief Renders the settings menu interface.
@@ -81,7 +79,6 @@ class SettingsMenu
         std::vector<std::string> options;
         std::vector<std::pair<int, int>> resolutions;
         int currentResolutionIdx;
-        bool fullscreen;
         bool borderless;
         TTF_Font* font = nullptr;
 };

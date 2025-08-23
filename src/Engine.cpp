@@ -73,7 +73,7 @@ void Engine::Run()
     const double freq = (double)SDL_GetPerformanceFrequency();
     bool startGame = false, loadGame = false, openSettings = false;
     int newWidth = WINDOW_WIDTH, newHeight = WINDOW_HEIGHT;
-    bool newFullscreen = false, newBorderless = false;
+    bool newBorderless = false;
     bool applySettings = false;
     while (running)
     {
@@ -85,7 +85,7 @@ void Engine::Run()
         while (SDL_PollEvent(&event)) 
         {
             if (showSettings && settingsMenu)
-                settingsMenu->HandleEvents(event, showSettings, newWidth, newHeight, newFullscreen, newBorderless);
+                settingsMenu->HandleEvents(event, showSettings, newWidth, newHeight, newBorderless);
             else if (showMenu && mainMenu)
                 mainMenu->HandleEvents(event, running, startGame, loadGame, openSettings);
             else
@@ -93,14 +93,13 @@ void Engine::Run()
             if (event.type == SDL_EVENT_QUIT) 
                 running = false;
         }
-        // Detect if settings were applied (change in newWidth/newHeight/newFullscreen/newBorderless)
+        // Detect if settings were applied (change in newWidth/newHeight/newBorderless)
         static int lastWidth = WINDOW_WIDTH, lastHeight = WINDOW_HEIGHT;
-        static bool lastFullscreen = false, lastBorderless = false;
-        if ((newWidth != lastWidth) || (newHeight != lastHeight) || (newFullscreen != lastFullscreen) || (newBorderless != lastBorderless)) 
+        static bool lastBorderless = false;
+        if ((newWidth != lastWidth) || (newHeight != lastHeight) || (newBorderless != lastBorderless)) 
         {
             // Recreate window with new settings
             Uint32 flags = 0;
-            if (newFullscreen) flags |= SDL_WINDOW_FULLSCREEN;
             if (newBorderless) flags |= SDL_WINDOW_BORDERLESS;
                 SDL_DestroyWindow(this->window);
                 this->window = SDL_CreateWindow(WINDOW_TITLE, newWidth, newHeight, flags);
@@ -114,7 +113,6 @@ void Engine::Run()
                 settingsMenu->SetSize(newWidth, newHeight);
             lastWidth = newWidth;
             lastHeight = newHeight;
-            lastFullscreen = newFullscreen;
             lastBorderless = newBorderless;
         }
 

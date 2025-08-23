@@ -8,10 +8,10 @@ static const char* FONT_PATH = "assets/OpenSans-Regular.ttf";
 static const int FONT_SIZE = 32;
 
 SettingsMenu::SettingsMenu(Renderer& renderer, int width, int height)
-    : renderer(renderer), width(width), height(height), selectedOption(0), active(false), currentResolutionIdx(0), fullscreen(false), borderless(false)
+    : renderer(renderer), width(width), height(height), selectedOption(0), active(false), currentResolutionIdx(0), borderless(false)
 {
-    options = {"Resolution", "Fullscreen", "Borderless", "Apply", "Back"};
-    resolutions = { {1280, 720}, {1440, 810}, {1920, 1080} };
+    options = {"Resolution", "Borderless", "Apply", "Back"};
+    resolutions = { {1280, 720}, {1440, 810}, {1920, 1080}, {2560, 1440}, {3840, 2160} };
     if (TTF_Init() == 0) 
     {
         std::cerr << "Failed to initialize SDL_ttf: " << SDL_GetError() << std::endl;
@@ -32,7 +32,7 @@ SettingsMenu::~SettingsMenu()
     TTF_Quit();
 }
 
-void SettingsMenu::HandleEvents(SDL_Event& event, bool& openMenu, int& outWidth, int& outHeight, bool& outFullscreen, bool& outBorderless) {
+void SettingsMenu::HandleEvents(SDL_Event& event, bool& openMenu, int& outWidth, int& outHeight, bool& outBorderless) {
     if (event.type == SDL_EVENT_KEY_DOWN) 
     {
         switch (event.key.key) 
@@ -53,15 +53,12 @@ void SettingsMenu::HandleEvents(SDL_Event& event, bool& openMenu, int& outWidth,
                 break;
             case SDLK_RETURN:
             case SDLK_KP_ENTER:
-                if (selectedOption == FULLSCREEN)
-                    fullscreen = !fullscreen;
-                else if (selectedOption == BORDERLESS)
+                if (selectedOption == BORDERLESS)
                     borderless = !borderless;
                 else if (selectedOption == APPLY) 
                 {
                     outWidth = resolutions[currentResolutionIdx].first;
                     outHeight = resolutions[currentResolutionIdx].second;
-                    outFullscreen = fullscreen;
                     outBorderless = borderless;
                 } 
                 else if (selectedOption == BACK)
@@ -98,8 +95,6 @@ void SettingsMenu::Render()
             std::string label = options[i];
             if (i == RESOLUTION)
                 label += ": " + std::to_string(resolutions[currentResolutionIdx].first) + "x" + std::to_string(resolutions[currentResolutionIdx].second);
-            else if (i == FULLSCREEN)
-                label += fullscreen ? ": On" : ": Off";
             else if (i == BORDERLESS)
                 label += borderless ? ": On" : ": Off";
             else if (i == APPLY)
