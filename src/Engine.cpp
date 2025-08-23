@@ -4,7 +4,9 @@
 #include "TextureManager.hpp"
 #include "Engine.hpp"
 #include "Scenes/TestScene.hpp"
+#include "Menus/MainMenu.hpp"
 #include "GameConfig.hpp"
+#include "Menus/SettingsMenu.hpp"
 
 Engine& Engine::Instance()
 {
@@ -45,8 +47,12 @@ bool Engine::Init(const char* title, int width, int height)
         return false;
     }
 
-    // Create test scene
-    scene = new TestScene(*renderer, *textureManager, WINDOW_WIDTH, WINDOW_HEIGHT);
+    // Create main and settings menus
+    mainMenu = new MainMenu(*renderer, WINDOW_WIDTH, WINDOW_HEIGHT);
+    settingsMenu = new SettingsMenu(*renderer, WINDOW_WIDTH, WINDOW_HEIGHT);
+    showMenu = true;
+    showSettings = false;
+    scene = nullptr;
 
     running = true;
     Run();
@@ -56,22 +62,61 @@ bool Engine::Init(const char* title, int width, int height)
 
 void Engine::Clean()
 {
-    delete scene;
+    if (scene) delete scene;
+    if (mainMenu) delete mainMenu;
+    if (settingsMenu) delete settingsMenu;
 }
 
 void Engine::Run()
 {
     Uint64 prevTicks = SDL_GetPerformanceCounter();
     const double freq = (double)SDL_GetPerformanceFrequency();
+    bool startGame = false, loadGame = false, openSettings = false;
+    int newWidth = WINDOW_WIDTH, newHeight = WINDOW_HEIGHT;
+    bool newFullscreen = false, newBorderless = false;
     while (running)
     {
         Uint64 currTicks = SDL_GetPerformanceCounter();
         double dt = (currTicks - prevTicks) / freq;
         prevTicks = currTicks;
 
-        HandleEvents();
-        Update(dt);
-        Render();
+        SDL_Event event;
+        while (SDL_PollEvent(&event)) 
+        {
+            if (showSettings && settingsMenu)
+                settingsMenu->HandleEvents(event, showSettings, newWidth, newHeight, newFullscreen, newBorderless);
+            else if (showMenu && mainMenu)
+                mainMenu->HandleEvents(event, running, startGame, loadGame, openSettings);
+            else
+                inputManager->Update();
+            if (event.type == SDL_EVENT_QUIT) 
+                running = false;
+        }
+
+        if (showSettings && settingsMenu) 
+            settingsMenu->Render();
+        else if (showMenu && mainMenu)
+        {
+            mainMenu->Render();
+            if (startGame) 
+            {
+                if (scene) 
+                    delete scene;
+                scene = new TestScene(*renderer, *textureManager, WINDOW_WIDTH, WINDOW_HEIGHT);
+                showMenu = false;
+                startGame = false;
+            }
+            if (openSettings) 
+            {
+                showSettings = true;
+                openSettings = false;
+            }
+        } 
+        else 
+        {
+            Update(dt);
+            Render();
+        }
         SDL_Delay(std::max(0, (int)(1000.0 / FPS_LIMIT - dt * 1000)));
     }
 }

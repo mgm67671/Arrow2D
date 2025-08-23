@@ -19,6 +19,8 @@ class TextureManager;
  * and texture management, and provides a singleton interface to ensure only one
  * instance exists throughout the application's lifetime.
  */
+class MainMenu;
+class SettingsMenu;
 class Engine
 {
     public:
@@ -107,8 +109,12 @@ class Engine
         Renderer *renderer;
         InputManager *inputManager;
         TextureManager *textureManager;
-        GameObject *player;
-        Scene *scene;
+    GameObject *player;
+    Scene *scene;
+    MainMenu* mainMenu;
+    SettingsMenu* settingsMenu;
+    bool showMenu;
+    bool showSettings;
 };
 
 #endif // ENGINE_HPP
