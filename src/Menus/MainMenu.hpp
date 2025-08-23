@@ -25,14 +25,24 @@ class MainMenu
 
     MainMenu(Renderer& renderer, int width, int height);
     ~MainMenu();
-
         /**
-         * @brief Handles input events for the menu.
+         * @brief Handles input events for the main menu.
+         *
+         * Processes the given SDL_Event and updates the provided flags based on user actions.
+         *
+         * @param event Reference to the SDL_Event to be handled.
+         * @param running Reference to a boolean flag indicating if the application should keep running.
+         * @param startGame Reference to a boolean flag that will be set to true if the user chooses to start a new game.
+         * @param loadGame Reference to a boolean flag that will be set to true if the user chooses to load a game.
+         * @param openSettings Reference to a boolean flag that will be set to true if the user chooses to open the settings menu.
          */
         void HandleEvents(SDL_Event& event, bool& running, bool& startGame, bool& loadGame, bool& openSettings);
 
         /**
-         * @brief Renders the main menu.
+         * @brief Renders the main menu interface.
+         *
+         * This function is responsible for drawing all visual elements of the main menu
+         * onto the screen. It should be called every frame while the main menu is active.
          */
         void Render();
 

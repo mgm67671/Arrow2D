@@ -24,8 +24,10 @@ class SettingsMenu;
 class Engine
 {
     public:
-        /// @brief Returns the singleton instance of the Engine.
-        /// @return Reference to the single Engine instance.
+        /**
+         * @brief Returns the singleton instance of the Engine.
+         * @return Reference to the single Engine instance.
+         */
         static Engine& Instance();
 
         /**
@@ -49,12 +51,12 @@ class Engine
          */
         void Clean();
 
-        /**
-         * @brief Main loop of the engine.
+        /** 
+         * @brief Starts and manages the main execution loop of the engine.
          *
-         * Continuously runs while the engine is active. In each iteration,
-         * it handles input events, updates the game state, and renders the scene.
-         * The loop exits when the 'running' flag is set to false.
+         * This function manages the main game loop, which repeatedly processes input events,
+         * updates the game state based on elapsed time, and renders the scene. The loop continues
+         * running as long as the engine's running flag is set to true.
          */
         void Run();
 
