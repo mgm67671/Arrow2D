@@ -46,28 +46,23 @@ void SettingsMenu::HandleEvents(SDL_Event& event, bool& openMenu, int& outWidth,
             case SDLK_LEFT:
                 if (selectedOption == RESOLUTION)
                     currentResolutionIdx = (currentResolutionIdx - 1 + resolutions.size()) % resolutions.size();
-                else if (selectedOption == FULLSCREEN)
-                    fullscreen = !fullscreen;
-                else if (selectedOption == BORDERLESS)
-                    borderless = !borderless;
                 break;
             case SDLK_RIGHT:
                 if (selectedOption == RESOLUTION)
                     currentResolutionIdx = (currentResolutionIdx + 1) % resolutions.size();
-                else if (selectedOption == FULLSCREEN)
-                    fullscreen = !fullscreen;
-                else if (selectedOption == BORDERLESS)
-                    borderless = !borderless;
                 break;
             case SDLK_RETURN:
             case SDLK_KP_ENTER:
-                if (selectedOption == APPLY) 
+                if (selectedOption == FULLSCREEN)
+                    fullscreen = !fullscreen;
+                else if (selectedOption == BORDERLESS)
+                    borderless = !borderless;
+                else if (selectedOption == APPLY) 
                 {
                     outWidth = resolutions[currentResolutionIdx].first;
                     outHeight = resolutions[currentResolutionIdx].second;
                     outFullscreen = fullscreen;
                     outBorderless = borderless;
-                    openMenu = false;
                 } 
                 else if (selectedOption == BACK)
                     openMenu = false;
@@ -104,23 +99,17 @@ void SettingsMenu::Render()
             if (i == RESOLUTION)
                 label += ": " + std::to_string(resolutions[currentResolutionIdx].first) + "x" + std::to_string(resolutions[currentResolutionIdx].second);
             else if (i == FULLSCREEN)
-            {
-                if (fullscreen)
-                    label += ": On";
-                else
-                    label += ": Off";
-            }
+                label += fullscreen ? ": On" : ": Off";
             else if (i == BORDERLESS)
-            {
-                if (borderless)
-                    label += ": On";
-                else
-                    label += ": Off";
-            }
+                label += borderless ? ": On" : ": Off";
+            else if (i == APPLY)
+                label += " (Press Enter)";
+            else if (i == BACK)
+                label += " (Press Enter)";
             SDL_Color color = {255, 255, 255, 255};
             if ((int)i == selectedOption) 
                 color = {255, 255, 0, 255};
-			SDL_Surface* textSurface = TTF_RenderText_Solid(font, options[i].c_str(), SDL_strlen(options[i].c_str()), color);
+            SDL_Surface* textSurface = TTF_RenderText_Solid(font, label.c_str(), SDL_strlen(label.c_str()), color);
             if (textSurface) 
             {
                 SDL_Texture* textTexture = SDL_CreateTextureFromSurface(sdlRenderer, textSurface);

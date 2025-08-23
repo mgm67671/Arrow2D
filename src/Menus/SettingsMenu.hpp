@@ -30,6 +30,8 @@ class SettingsMenu
         void HandleEvents(SDL_Event& event, bool& openMenu, int& outWidth, int& outHeight, bool& outFullscreen, bool& outBorderless);
         void Render();
         bool IsActive() const { return active; }
+                // Update menu size
+                void SetSize(int width, int height) { this->width = width; this->height = height; }
         void SetActive(bool state) { active = state; }
 
     private:

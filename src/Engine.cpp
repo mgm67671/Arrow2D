@@ -24,7 +24,7 @@ bool Engine::Init(const char* title, int width, int height)
     renderer = &Renderer::Instance();
     inputManager = &InputManager::Instance();
     textureManager = &TextureManager::Instance();
-    SDL_Window* window = SDL_CreateWindow(WINDOW_TITLE, WINDOW_WIDTH, WINDOW_HEIGHT, WINDOW_FLAGS);
+        this->window = SDL_CreateWindow(WINDOW_TITLE, WINDOW_WIDTH, WINDOW_HEIGHT, WINDOW_FLAGS);
     if (!inputManager)
     {
         std::cerr << "Failed to initialize input manager subsystem." << std::endl;
@@ -74,6 +74,7 @@ void Engine::Run()
     bool startGame = false, loadGame = false, openSettings = false;
     int newWidth = WINDOW_WIDTH, newHeight = WINDOW_HEIGHT;
     bool newFullscreen = false, newBorderless = false;
+    bool applySettings = false;
     while (running)
     {
         Uint64 currTicks = SDL_GetPerformanceCounter();
@@ -91,6 +92,30 @@ void Engine::Run()
                 inputManager->Update();
             if (event.type == SDL_EVENT_QUIT) 
                 running = false;
+        }
+        // Detect if settings were applied (change in newWidth/newHeight/newFullscreen/newBorderless)
+        static int lastWidth = WINDOW_WIDTH, lastHeight = WINDOW_HEIGHT;
+        static bool lastFullscreen = false, lastBorderless = false;
+        if ((newWidth != lastWidth) || (newHeight != lastHeight) || (newFullscreen != lastFullscreen) || (newBorderless != lastBorderless)) 
+        {
+            // Recreate window with new settings
+            Uint32 flags = 0;
+            if (newFullscreen) flags |= SDL_WINDOW_FULLSCREEN;
+            if (newBorderless) flags |= SDL_WINDOW_BORDERLESS;
+                SDL_DestroyWindow(this->window);
+                this->window = SDL_CreateWindow(WINDOW_TITLE, newWidth, newHeight, flags);
+            renderer->Init(window);
+            // Update engine state
+            this->width = newWidth;
+            this->height = newHeight;
+            if (mainMenu) 
+                mainMenu->SetSize(newWidth, newHeight);
+            if (settingsMenu) 
+                settingsMenu->SetSize(newWidth, newHeight);
+            lastWidth = newWidth;
+            lastHeight = newHeight;
+            lastFullscreen = newFullscreen;
+            lastBorderless = newBorderless;
         }
 
         if (showSettings && settingsMenu) 

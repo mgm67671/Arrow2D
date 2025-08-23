@@ -45,6 +45,16 @@ class MainMenu
          * @brief Sets the menu active or inactive.
          */
         void SetActive(bool state) { active = state; }
+        
+        /**
+         * @brief Sets the size of the menu.
+         * 
+         * Updates the width and height of the menu to the specified values.
+         * 
+         * @param width The new width of the menu.
+         * @param height The new height of the menu.
+         */
+        void SetSize(int width, int height) { this->width = width; this->height = height; }
 
     private:
         Renderer& renderer;

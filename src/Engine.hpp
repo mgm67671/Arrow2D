@@ -109,12 +109,13 @@ class Engine
         Renderer *renderer;
         InputManager *inputManager;
         TextureManager *textureManager;
-    GameObject *player;
-    Scene *scene;
-    MainMenu* mainMenu;
-    SettingsMenu* settingsMenu;
-    bool showMenu;
-    bool showSettings;
+        GameObject *player;
+        Scene *scene;
+        MainMenu* mainMenu;
+        SettingsMenu* settingsMenu;
+        bool showMenu;
+        bool showSettings;
+        SDL_Window* window = nullptr; // Added window member
 };
 
 #endif // ENGINE_HPP
